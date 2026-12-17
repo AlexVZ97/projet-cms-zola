@@ -1,0 +1,16 @@
+base_url = "https://alexvz97.github.io/projet-cms-zola"
+title = "CMS Zola – Projet tutoré"
+description = "Une interface web pour gérer le contenu d'un site statique généré avec Zola. Projet tutoré BUT Informatique DWM, IUT Nancy-Charlemagne."
+default_language = "fr"
+compile_sass = false
+build_search_index = false
+
+[markdown]
+smart_punctuation = false
+
+[extra]
+menu = [
+  { nom = "Accueil", url = "/" },
+  { nom = "Le projet", url = "/le-projet/" },
+  { nom = "Rendus", url = "/rendus/" },
+]

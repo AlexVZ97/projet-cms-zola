@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}{{ config.title }}{% endblock titre %}</title>
+  <meta name="description" content="{{ config.description }}">
+  <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a class="marque" href="{{ get_url(path='/') }}">
+        <img src="{{ get_url(path='images/logo-iut.png') }}" alt="IUT Nancy-Charlemagne – Université de Lorraine" width="60" height="44">
+        <span>CMS Zola<small>Projet tutoré 2026 – 2027</small></span>
+      </a>
+      <nav aria-label="Menu principal">
+        <ul>
+          {% for lien in config.extra.menu %}
+          <li><a href="{{ get_url(path=lien.url) }}"{% if current_path == lien.url %} aria-current="page"{% endif %}>{{ lien.nom }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="conteneur">
+    {% block contenu %}{% endblock contenu %}
+  </main>
+  <footer class="pied">
+    <div class="conteneur">
+      <p>Projet tutoré – BUT Informatique, parcours DWM – IUT Nancy-Charlemagne, Université de Lorraine.</p>
+      <p>Site généré avec <a href="https://www.getzola.org/">Zola</a> et publié sur GitHub Pages.</p>
+    </div>
+  </footer>
+</body>
+</html>

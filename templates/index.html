@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block contenu %}
+<section class="banniere">
+  <p class="surtitre">Projet tutoré – BUT Informatique DWM</p>
+  <h1>{{ section.title }}</h1>
+  <p class="chapo">{{ section.description }}</p>
+  <p class="boutons">
+    <a class="bouton" href="{{ get_url(path='/rendus/') }}">Voir nos rendus</a>
+    <a class="bouton secondaire" href="{{ section.extra.demo }}">Site de démonstration</a>
+  </p>
+</section>
+<div class="texte">
+  {{ section.content | safe }}
+</div>
+{% endblock contenu %}
